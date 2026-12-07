@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: temporal_process
+      POSTGRES_USER: ${PROCESS_DB_USER:-process}
+      POSTGRES_PASSWORD: ${PROCESS_DB_PASSWORD:-process}
+    ports: ["127.0.0.1:55433:5432"]
+    volumes: [process-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+volumes:
+  process-data:

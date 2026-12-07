@@ -1,0 +1,39 @@
+spring:
+  datasource:
+    url: ${PROCESS_DB_URL:jdbc:postgresql://172.18.0.1:7678/temporal_process}
+    username: ${PROCESS_DB_USER:postgres}
+    password: ${PROCESS_DB_PASSWORD:postgres}
+    hikari:
+      connection-timeout: 3000
+      data-source-properties:
+        connectTimeout: 3
+        socketTimeout: 5
+  flyway:
+    table: process_flyway_schema_history
+    baseline-on-migrate: false
+
+server:
+  address: ${HTTP_HOST:127.0.0.1}
+  shutdown: graceful
+
+springdoc:
+  swagger-ui:
+    path: /swagger/index.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,temporal
+
+process:
+  temporal:
+    address: ${TEMPORAL_ADDRESS:127.0.0.1:7233}
+    namespace: ${TEMPORAL_NAMESPACE:default}

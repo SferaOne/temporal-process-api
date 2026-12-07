@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: pusher
+  config:
+    import: classpath:process-api.yml
+
+server:
+  port: 5655
